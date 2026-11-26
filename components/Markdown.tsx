@@ -74,7 +74,7 @@ export function Markdown({ source }: Props) {
 
     if (line.startsWith("# ")) {
       nodes.push(
-        <h1 key={key++} className="font-display text-4xl leading-tight text-sand sm:text-5xl">
+        <h1 key={key++} className="font-display text-4xl leading-[0.95] tracking-[-0.02em] text-sand sm:text-5xl">
           {inline(line.slice(2))}
         </h1>,
       );
@@ -84,7 +84,7 @@ export function Markdown({ source }: Props) {
 
     if (line.startsWith("## ")) {
       nodes.push(
-        <h2 key={key++} className="mt-12 font-display text-2xl text-sand">
+        <h2 key={key++} className="mt-12 font-display text-2xl tracking-tight text-sand">
           {inline(line.slice(3))}
         </h2>,
       );

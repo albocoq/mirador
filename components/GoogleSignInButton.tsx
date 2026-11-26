@@ -51,7 +51,7 @@ export function GoogleSignInButton({ lang, label, errorLabel }: Props) {
         type="button"
         onClick={onClick}
         disabled={pending}
-        className="w-full border border-white/15 bg-ridge/50 px-4 py-2.5 text-sm font-semibold text-sand transition hover:border-ember/50 hover:text-ember disabled:opacity-60"
+        className="btn-ghost w-full border border-white/12 px-4 py-2.5 text-sm font-semibold tracking-wide text-sand transition duration-300 hover:border-ember/45 hover:text-ember disabled:opacity-60"
       >
         {pending ? "…" : label}
       </button>

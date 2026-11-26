@@ -58,11 +58,11 @@ export default async function DeleteAccountPage({
       <section className="mx-auto w-full max-w-lg px-6 py-12 sm:py-16">
         <Link
           href={localePath(lang)}
-          className="text-sm text-mist transition hover:text-sand"
+          className="text-sm text-mist/80 transition hover:text-sand"
         >
           {dict.legal.back}
         </Link>
-        <h1 className="mt-8 font-display text-4xl tracking-tight text-sand">
+        <h1 className="mt-8 font-display text-4xl tracking-[-0.02em] text-sand">
           {dict.deleteAccount.doneTitle}
         </h1>
         <p className="mt-4 text-base leading-7 text-mist">
@@ -70,7 +70,7 @@ export default async function DeleteAccountPage({
         </p>
         <Link
           href={localePath(lang)}
-          className="mt-8 inline-block border border-white/15 px-5 py-2.5 text-sm font-semibold text-sand transition hover:border-ember/50 hover:text-ember"
+          className="btn-ghost mt-8 inline-block border border-white/12 px-5 py-2.5 text-sm font-semibold tracking-wide text-sand transition duration-300 hover:border-ember/45 hover:text-ember"
         >
           {dict.deleteAccount.backHome}
         </Link>
@@ -99,30 +99,40 @@ export default async function DeleteAccountPage({
     <section className="mx-auto w-full max-w-lg px-6 py-12 sm:py-16">
       <Link
         href={localePath(lang)}
-        className="text-sm text-mist transition hover:text-sand"
+        className="text-sm text-mist/80 transition hover:text-sand"
       >
         {dict.legal.back}
       </Link>
 
-      <h1 className="mt-8 font-display text-4xl tracking-tight text-sand sm:text-5xl">
+      <h1 className="mt-8 font-display text-4xl tracking-[-0.02em] text-sand sm:text-5xl">
         {dict.deleteAccount.title}
       </h1>
       <p className="mt-4 text-base leading-7 text-mist">
         {dict.deleteAccount.intro}
       </p>
 
-      <ul className="mt-6 list-disc space-y-2 pl-5 text-sm leading-6 text-mist">
-        <li>{dict.deleteAccount.removesProfile}</li>
-        <li>{dict.deleteAccount.removesSpots}</li>
-        <li>{dict.deleteAccount.removesPhotos}</li>
-        <li>{dict.deleteAccount.keepsReports}</li>
+      <ul className="mt-6 space-y-2.5 text-sm leading-6 text-mist">
+        {[
+          dict.deleteAccount.removesProfile,
+          dict.deleteAccount.removesSpots,
+          dict.deleteAccount.removesPhotos,
+          dict.deleteAccount.keepsReports,
+        ].map((item) => (
+          <li key={item} className="flex gap-3">
+            <span
+              className="mt-[0.55em] h-px w-4 shrink-0 bg-gradient-to-r from-ember to-ember/20"
+              aria-hidden
+            />
+            <span>{item}</span>
+          </li>
+        ))}
       </ul>
 
       <p className="mt-6 text-sm leading-6 text-mist/80">
         {dict.deleteAccount.inAppHint}{" "}
         <Link
           href={localePath(lang, "/privacy")}
-          className="text-ember underline underline-offset-2"
+          className="text-ember underline decoration-ember/40 underline-offset-2 transition hover:decoration-ember"
         >
           {dict.deleteAccount.privacyLink}
         </Link>
@@ -136,9 +146,9 @@ export default async function DeleteAccountPage({
       ) : null}
 
       {user ? (
-        <div className="mt-10 space-y-6 border border-white/10 bg-ridge/40 p-5">
+        <div className="mt-10 space-y-6 border border-white/[0.1] bg-ridge/50 p-5 backdrop-blur-sm">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-mist/70">
+            <p className="text-[0.7rem] font-semibold uppercase tracking-[0.22em] text-mist/55">
               {dict.deleteAccount.signedInAs}
             </p>
             <p className="mt-2 text-sand">
@@ -163,12 +173,12 @@ export default async function DeleteAccountPage({
                 autoComplete="off"
                 spellCheck={false}
                 placeholder={dict.deleteAccount.confirmWord}
-                className="w-full border border-white/15 bg-ink/40 px-3 py-2 text-sand outline-none focus:border-ember/60"
+                className="w-full border border-white/12 bg-ink/50 px-3 py-2.5 text-sand outline-none transition focus:border-ember/60"
               />
             </label>
             <button
               type="submit"
-              className="w-full bg-ember px-4 py-2.5 text-sm font-semibold text-ink transition hover:brightness-110"
+              className="btn-primary w-full bg-ember px-4 py-2.5 text-sm font-semibold tracking-wide text-ink transition duration-300 hover:bg-[#ff8f2a]"
             >
               {dict.deleteAccount.deleteCta}
             </button>
@@ -178,7 +188,7 @@ export default async function DeleteAccountPage({
             <input type="hidden" name="lang" value={lang} />
             <button
               type="submit"
-              className="text-sm text-mist underline decoration-white/20 underline-offset-2 hover:text-sand"
+              className="text-sm text-mist underline decoration-white/15 underline-offset-2 transition hover:text-sand hover:decoration-ember/50"
             >
               {dict.deleteAccount.signOut}
             </button>
@@ -192,7 +202,7 @@ export default async function DeleteAccountPage({
             errorLabel={dict.deleteAccount.errors.oauth}
           />
 
-          <p className="text-center text-xs uppercase tracking-[0.18em] text-mist/60">
+          <p className="text-center text-[0.7rem] uppercase tracking-[0.22em] text-mist/55">
             {dict.deleteAccount.orEmail}
           </p>
 
@@ -205,7 +215,7 @@ export default async function DeleteAccountPage({
                 type="email"
                 required
                 autoComplete="username"
-                className="w-full border border-white/15 bg-ridge/50 px-3 py-2 text-sand outline-none focus:border-ember/60"
+                className="w-full border border-white/12 bg-ridge/50 px-3 py-2.5 text-sand outline-none transition focus:border-ember/60"
               />
             </label>
             <label className="block space-y-1.5 text-sm">
@@ -215,12 +225,12 @@ export default async function DeleteAccountPage({
                 type="password"
                 required
                 autoComplete="current-password"
-                className="w-full border border-white/15 bg-ridge/50 px-3 py-2 text-sand outline-none focus:border-ember/60"
+                className="w-full border border-white/12 bg-ridge/50 px-3 py-2.5 text-sand outline-none transition focus:border-ember/60"
               />
             </label>
             <button
               type="submit"
-              className="w-full bg-ember px-4 py-2.5 text-sm font-semibold text-ink transition hover:brightness-110"
+              className="btn-primary w-full bg-ember px-4 py-2.5 text-sm font-semibold tracking-wide text-ink transition duration-300 hover:bg-[#ff8f2a]"
             >
               {dict.deleteAccount.signIn}
             </button>
@@ -232,7 +242,7 @@ export default async function DeleteAccountPage({
               href={`mailto:privacy@altalaya.app?subject=${encodeURIComponent(
                 dict.deleteAccount.emailSubject,
               )}`}
-              className="text-ember underline underline-offset-2"
+              className="text-ember underline decoration-ember/40 underline-offset-2 transition hover:decoration-ember"
             >
               privacy@altalaya.app
             </a>

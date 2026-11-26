@@ -114,7 +114,7 @@ export default async function LangRootLayout({
       lang={locale}
       className={`${display.variable} ${sans.variable} h-full antialiased`}
     >
-      <body className="m-0 min-h-dvh font-sans text-sand">
+      <body className="relative m-0 min-h-dvh font-sans text-sand">
         <I18nProvider locale={locale} dict={dict}>
           {children}
         </I18nProvider>

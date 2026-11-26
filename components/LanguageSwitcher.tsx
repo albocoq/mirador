@@ -30,7 +30,7 @@ export function LanguageSwitcher() {
         value={locale}
         onChange={(e) => switchLocale(e.target.value as Locale)}
         aria-label={dict.nav.language}
-        className="cursor-pointer border border-white/15 bg-transparent px-2 py-1 text-sm text-sand outline-none transition hover:border-ember/50 focus:border-ember/50"
+        className="cursor-pointer border border-white/12 bg-white/[0.03] px-2.5 py-1.5 text-sm text-sand outline-none transition duration-300 hover:border-ember/45 hover:bg-white/[0.05] focus:border-ember/50"
       >
         {locales.map((code) => (
           <option key={code} value={code} className="bg-ridge text-sand">

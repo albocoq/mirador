@@ -34,7 +34,7 @@ export function DiscordJoin({ className = "" }: Props) {
           setOpen(true);
           trackEvent("discord_modal_open");
         }}
-        className="inline-flex items-center justify-center border border-white/15 px-6 py-3 text-sm font-semibold text-sand transition hover:border-[#5865F2]/50 hover:text-[#7289DA]"
+        className="btn-ghost inline-flex items-center justify-center border border-white/12 px-6 py-3 text-sm font-semibold tracking-wide text-sand transition duration-300 hover:border-[#5865F2]/45 hover:text-[#aab0ff]"
       >
         {dict.discord.cta}
       </button>
@@ -47,7 +47,7 @@ export function DiscordJoin({ className = "" }: Props) {
           <button
             type="button"
             aria-label={dict.discord.close}
-            className="absolute inset-0 bg-ink/70 backdrop-blur-sm"
+            className="absolute inset-0 bg-ink/75 backdrop-blur-md"
             onClick={() => setOpen(false)}
           />
 
@@ -55,8 +55,12 @@ export function DiscordJoin({ className = "" }: Props) {
             role="dialog"
             aria-modal="true"
             aria-labelledby={titleId}
-            className="relative z-10 w-full max-w-md border border-white/12 bg-ridge p-5 shadow-2xl sm:p-6"
+            className="relative z-10 w-full max-w-md border border-white/[0.1] bg-ridge/95 p-5 shadow-[0_24px_80px_-24px_rgba(0,0,0,0.85)] backdrop-blur-xl sm:p-6"
           >
+            <div
+              className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-ember/50 to-transparent"
+              aria-hidden
+            />
             <h2
               id={titleId}
               className="font-display text-xl tracking-tight text-sand sm:text-2xl"
@@ -86,7 +90,7 @@ export function DiscordJoin({ className = "" }: Props) {
               <button
                 type="button"
                 onClick={() => setOpen(false)}
-                className="inline-flex w-full items-center justify-center bg-white/10 px-4 py-2.5 text-sm font-semibold text-mist transition hover:bg-white/15 hover:text-sand sm:w-auto"
+                className="inline-flex w-full items-center justify-center border border-white/10 bg-white/[0.04] px-4 py-2.5 text-sm font-semibold text-mist transition hover:bg-white/[0.08] hover:text-sand sm:w-auto"
               >
                 {dict.discord.cancel}
               </button>
@@ -94,7 +98,7 @@ export function DiscordJoin({ className = "" }: Props) {
                 href={discordHref}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex w-full items-center justify-center bg-[#5865F2] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#4752C4] sm:w-auto"
+                className="inline-flex w-full items-center justify-center bg-[#5865F2] px-4 py-2.5 text-sm font-semibold text-white shadow-[0_10px_28px_-16px_rgba(88,101,242,0.9)] transition hover:bg-[#4752C4] sm:w-auto"
                 onClick={() => {
                   trackEvent("discord_join");
                   setOpen(false);

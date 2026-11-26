@@ -58,11 +58,11 @@ const ICONS = {
 
 const STYLES = {
   Instagram:
-    "border-white/20 text-sand hover:border-[#E1306C]/60 hover:bg-[#E1306C]/15 hover:text-[#ff7aa8]",
+    "border-white/12 text-sand hover:border-[#E1306C]/55 hover:bg-[#E1306C]/12 hover:text-[#ff7aa8]",
   TikTok:
-    "border-white/20 text-sand hover:border-white/45 hover:bg-white/10 hover:text-white",
+    "border-white/12 text-sand hover:border-white/40 hover:bg-white/[0.07] hover:text-white",
   Discord:
-    "border-white/20 text-sand hover:border-[#5865F2]/60 hover:bg-[#5865F2]/20 hover:text-[#aab0ff]",
+    "border-white/12 text-sand hover:border-[#5865F2]/55 hover:bg-[#5865F2]/15 hover:text-[#aab0ff]",
 } as const;
 
 export function SocialLinks({ className = "" }: Props) {
@@ -78,7 +78,7 @@ export function SocialLinks({ className = "" }: Props) {
             rel="noreferrer"
             aria-label={link.label}
             onClick={() => trackEvent(link.event, { location: "home" })}
-            className={`group inline-flex items-center gap-2 border px-4 py-2.5 text-sm font-semibold transition ${STYLES[link.label]}`}
+            className={`btn-ghost group inline-flex items-center gap-2 border px-4 py-2.5 text-sm font-semibold tracking-wide transition duration-300 ${STYLES[link.label]}`}
           >
             <Icon />
             <span>{link.label}</span>

@@ -38,18 +38,18 @@ export default async function TermsPage({
     <section className="mx-auto w-full max-w-3xl px-6 py-12 sm:py-16">
       <Link
         href={localePath(lang)}
-        className="text-sm text-mist transition hover:text-sand"
+        className="text-sm text-mist/80 transition hover:text-sand"
       >
         {dict.legal.back}
       </Link>
-      <div className="mt-8">
+      <div className="mt-8 border-t border-white/[0.07] pt-8">
         <Markdown source={source} />
       </div>
-      <p className="mt-14 text-sm text-mist/70">
+      <p className="mt-14 border-t border-white/[0.07] pt-8 text-sm text-mist/70">
         {dict.legal.alsoSeePrivacy}{" "}
         <Link
           href={localePath(lang, "/privacy")}
-          className="text-ember underline underline-offset-2"
+          className="text-ember underline decoration-ember/40 underline-offset-2 transition hover:decoration-ember"
         >
           {dict.legal.privacyLink}
         </Link>

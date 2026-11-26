@@ -111,36 +111,42 @@ export default async function HomePage({
   const jsonLd = jsonLdForHome(lang, dict.meta.description);
 
   return (
-    <section className="mx-auto flex min-h-full w-full max-w-5xl flex-col justify-center px-6 py-6 sm:py-8">
+    <section className="relative mx-auto flex min-h-full w-full max-w-5xl flex-col justify-center px-6 py-8 sm:py-10">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
         }}
       />
-      <Image
-        src="/logo.png"
-        alt={dict.home.logoAlt}
-        width={120}
-        height={120}
-        className="size-20 sm:size-28"
-        priority
-        sizes="112px"
-      />
-      <h1 className="mt-4 font-display text-5xl leading-[0.95] tracking-tight text-sand sm:text-6xl md:text-7xl">
+
+      <div className="logo-halo reveal w-fit">
+        <Image
+          src="/logo.png"
+          alt={dict.home.logoAlt}
+          width={120}
+          height={120}
+          className="size-20 sm:size-28"
+          priority
+          sizes="112px"
+        />
+      </div>
+
+      <h1 className="reveal reveal-delay-1 mt-5 font-display text-5xl leading-[0.92] tracking-[-0.03em] text-sand sm:mt-6 sm:text-6xl md:text-7xl">
         Altalaya
       </h1>
-      <p className="mt-4 max-w-xl text-base leading-7 text-mist sm:text-lg sm:leading-8">
+
+      <p className="reveal reveal-delay-2 mt-5 max-w-xl text-base leading-7 text-mist/90 sm:text-lg sm:leading-8">
         {dict.home.tagline}
       </p>
-      <div className="mt-6 flex flex-wrap items-start gap-3">
+
+      <div className="reveal reveal-delay-3 mt-7 flex flex-wrap items-start gap-3">
         <PlayStoreButton location="home_cta" />
         <DiscordJoin />
         <TrackedLink
           href={privacyHref}
           event="navigate"
           eventParams={{ to: "/privacy", location: "home_cta" }}
-          className="border border-white/15 px-6 py-3 text-sm font-semibold text-sand transition hover:border-ember/50 hover:text-ember"
+          className="btn-ghost border border-white/12 px-6 py-3 text-sm font-semibold tracking-wide text-sand transition duration-300 hover:border-ember/45 hover:text-ember"
         >
           {dict.home.privacyCta}
         </TrackedLink>
@@ -148,27 +154,34 @@ export default async function HomePage({
           href={termsHref}
           event="navigate"
           eventParams={{ to: "/terms", location: "home_cta" }}
-          className="border border-white/15 px-6 py-3 text-sm font-semibold text-sand transition hover:border-ember/50 hover:text-ember"
+          className="btn-ghost border border-white/12 px-6 py-3 text-sm font-semibold tracking-wide text-sand transition duration-300 hover:border-ember/45 hover:text-ember"
         >
           {dict.home.termsCta}
         </TrackedLink>
       </div>
-      <p className="mt-8 max-w-xl text-sm leading-6 text-mist/75">
-        {dict.home.about}
-      </p>
-      <ul className="mt-4 max-w-xl space-y-1.5 text-sm leading-6 text-mist/65">
-        {dict.home.features.map((feature) => (
-          <li key={feature} className="flex gap-2">
-            <span className="mt-[0.55em] size-1 shrink-0 rounded-full bg-ember/80" aria-hidden />
-            <span>{feature}</span>
-          </li>
-        ))}
-      </ul>
-      <div className="mt-8">
-        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-mist/70">
+
+      <div className="reveal reveal-delay-4 mt-10 max-w-xl border-t border-white/[0.07] pt-8">
+        <p className="text-sm leading-6 text-mist/75 sm:text-[0.95rem] sm:leading-7">
+          {dict.home.about}
+        </p>
+        <ul className="mt-5 space-y-2.5 text-sm leading-6 text-mist/70">
+          {dict.home.features.map((feature) => (
+            <li key={feature} className="flex gap-3">
+              <span
+                className="mt-[0.55em] h-px w-4 shrink-0 bg-gradient-to-r from-ember to-ember/20"
+                aria-hidden
+              />
+              <span>{feature}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div className="reveal reveal-delay-5 mt-10">
+        <p className="text-[0.7rem] font-semibold uppercase tracking-[0.22em] text-mist/55">
           {dict.home.followUs}
         </p>
-        <SocialLinks className="mt-3" />
+        <SocialLinks className="mt-3.5" />
       </div>
     </section>
   );

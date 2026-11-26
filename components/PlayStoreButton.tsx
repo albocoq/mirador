@@ -30,11 +30,11 @@ function PlayIcon({ className }: { className?: string }) {
 
 const variantClass: Record<Variant, string> = {
   primary:
-    "inline-flex items-center justify-center gap-2.5 bg-ember px-6 py-3 text-sm font-semibold text-ink transition hover:bg-[#ff8f2a]",
+    "btn-primary inline-flex items-center justify-center gap-2.5 bg-ember px-6 py-3 text-sm font-semibold tracking-wide text-ink transition duration-300 hover:bg-[#ff8f2a]",
   header:
-    "inline-flex items-center justify-center gap-1.5 bg-ember px-3 py-1.5 text-xs font-semibold text-ink transition hover:bg-[#ff8f2a] sm:gap-2 sm:px-4 sm:py-2 sm:text-sm",
+    "btn-primary inline-flex items-center justify-center gap-1.5 bg-ember px-3 py-1.5 text-xs font-semibold tracking-wide text-ink transition duration-300 hover:bg-[#ff8f2a] sm:gap-2 sm:px-4 sm:py-2 sm:text-sm",
   footer:
-    "inline-flex items-center gap-1.5 font-semibold text-ember underline decoration-ember/40 underline-offset-2 transition hover:text-[#ff8f2a] hover:decoration-ember",
+    "inline-flex items-center gap-1.5 font-semibold text-ember underline decoration-ember/35 underline-offset-2 transition hover:text-[#ff8f2a] hover:decoration-ember",
 };
 
 export function PlayStoreButton({
