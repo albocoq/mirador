@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useI18n } from "@/components/I18nProvider";
 
 type Props = {
   latitude: number;
@@ -116,6 +117,7 @@ const controlClass =
   "border border-white/15 bg-ink/85 text-sand backdrop-blur-sm transition hover:border-ember hover:text-ember";
 
 export function SpotMap({ latitude, longitude, title }: Props) {
+  const { dict } = useI18n();
   const containerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<MapHandle | null>(null);
   const modeRef = useRef<"map" | "satellite">("map");
@@ -194,7 +196,7 @@ export function SpotMap({ latitude, longitude, title }: Props) {
           <button
             type="button"
             className="px-3 py-1.5 text-lg leading-none"
-            aria-label="Zoom avant"
+            aria-label={dict.spot.zoomIn}
             onClick={() => mapRef.current?.zoomIn({ duration: 220 })}
           >
             +
@@ -202,7 +204,7 @@ export function SpotMap({ latitude, longitude, title }: Props) {
           <button
             type="button"
             className="border-t border-white/15 px-3 py-1.5 text-lg leading-none"
-            aria-label="Zoom arrière"
+            aria-label={dict.spot.zoomOut}
             onClick={() => mapRef.current?.zoomOut({ duration: 220 })}
           >
             −
@@ -211,7 +213,7 @@ export function SpotMap({ latitude, longitude, title }: Props) {
         <button
           type="button"
           className={`${controlClass} px-2.5 py-1.5`}
-          aria-label="Recentrer sur le spot"
+          aria-label={dict.spot.recenter}
           onClick={() =>
             mapRef.current?.flyTo({
               center: [longitude, latitude],
@@ -232,20 +234,20 @@ export function SpotMap({ latitude, longitude, title }: Props) {
             className={`px-2.5 py-1.5 ${mode === "map" ? "bg-ember text-ink" : ""}`}
             onClick={() => setMode("map")}
           >
-            Carte
+            {dict.spot.map}
           </button>
           <button
             type="button"
             className={`border-l border-white/15 px-2.5 py-1.5 ${mode === "satellite" ? "bg-ember text-ink" : ""}`}
             onClick={() => setMode("satellite")}
           >
-            Satellite
+            {dict.spot.satellite}
           </button>
         </div>
       </div>
       {failed ? (
         <p className="absolute inset-x-0 bottom-4 z-10 text-center text-sm text-mist">
-          Carte indisponible.
+          {dict.spot.mapUnavailable}
         </p>
       ) : null}
     </div>

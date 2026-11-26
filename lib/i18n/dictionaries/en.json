@@ -103,5 +103,23 @@
     "playHint": "To install the app, grab it on",
     "cancel": "Cancel",
     "confirm": "Got it, go to Discord"
+  },
+  "spot": {
+    "fallbackTitle": "Spot",
+    "iosBanner": "The iOS app is coming soon. Meanwhile, here's a preview of this spot.",
+    "androidBanner": "You can open this spot in the Altalaya app —",
+    "noPosition": "No location for this spot.",
+    "share": "Share",
+    "copied": "Copied",
+    "map": "Map",
+    "satellite": "Satellite",
+    "mapUnavailable": "Map unavailable.",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
+    "recenter": "Recenter on the spot",
+    "close": "Close",
+    "enlargePhoto": "Enlarge photo {n}",
+    "previousPhoto": "Previous photo",
+    "nextPhoto": "Next photo"
   }
 }

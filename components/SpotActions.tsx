@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useI18n } from "@/components/I18nProvider";
 
 type Props = {
   title: string;
@@ -13,6 +14,7 @@ const buttonClass =
   "inline-flex items-center justify-center border border-white/15 px-3 py-2 text-xs font-semibold uppercase tracking-wide text-white transition hover:border-ember hover:text-ember";
 
 export function SpotActions({ title, url, latitude, longitude }: Props) {
+  const { dict } = useI18n();
   const [copied, setCopied] = useState(false);
   const hasPosition = latitude != null && longitude != null;
   const mapsHref = hasPosition
@@ -45,7 +47,7 @@ export function SpotActions({ title, url, latitude, longitude }: Props) {
   return (
     <div className="flex flex-wrap gap-2">
       <button type="button" className={buttonClass} onClick={() => void share()}>
-        {copied ? "Copié" : "Partager"}
+        {copied ? dict.spot.copied : dict.spot.share}
       </button>
       {mapsHref ? (
         <a

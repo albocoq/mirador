@@ -103,5 +103,23 @@
     "playHint": "Para instalar la app, descárgala en",
     "cancel": "Cancelar",
     "confirm": "Entendido, ir a Discord"
+  },
+  "spot": {
+    "fallbackTitle": "Spot",
+    "iosBanner": "La app de iOS llega pronto. Mientras tanto, aquí tienes una vista previa del spot.",
+    "androidBanner": "Puedes abrir este spot en la app Altalaya —",
+    "noPosition": "Este spot no tiene ubicación.",
+    "share": "Compartir",
+    "copied": "Copiado",
+    "map": "Mapa",
+    "satellite": "Satélite",
+    "mapUnavailable": "Mapa no disponible.",
+    "zoomIn": "Acercar",
+    "zoomOut": "Alejar",
+    "recenter": "Centrar en el spot",
+    "close": "Cerrar",
+    "enlargePhoto": "Ampliar la foto {n}",
+    "previousPhoto": "Foto anterior",
+    "nextPhoto": "Foto siguiente"
   }
 }

@@ -13,7 +13,7 @@ export const SITE_URL = (
 
 export const ANDROID_PACKAGE = "com.altalaya.app";
 
-const ogLocaleByLang: Record<Locale, string> = {
+export const ogLocaleByLang: Record<Locale, string> = {
   en: "en_US",
   fr: "fr_FR",
   es: "es_ES",

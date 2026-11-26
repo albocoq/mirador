@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useState } from "react";
+import { useI18n } from "@/components/I18nProvider";
 
 type Props = {
   images: string[];
@@ -9,6 +10,7 @@ type Props = {
 };
 
 export function SpotGallery({ images, title }: Props) {
+  const { dict } = useI18n();
   const [active, setActive] = useState<number | null>(null);
   const columns = images.length === 3 ? 3 : images.length === 1 ? 1 : 2;
   const rows = Math.ceil(images.length / columns);
@@ -51,7 +53,7 @@ export function SpotGallery({ images, title }: Props) {
               type="button"
               className="absolute inset-0 overflow-hidden"
               onClick={() => setActive(index)}
-              aria-label={`Agrandir la photo ${index + 1}`}
+              aria-label={dict.spot.enlargePhoto.replace("{n}", String(index + 1))}
             >
               <Image
                 src={src}
@@ -78,14 +80,14 @@ export function SpotGallery({ images, title }: Props) {
             className="absolute right-4 top-4 px-3 py-2 text-sm font-semibold text-white"
             onClick={() => setActive(null)}
           >
-            Fermer
+            {dict.spot.close}
           </button>
           {images.length > 1 ? (
             <>
               <button
                 type="button"
                 className="absolute left-3 top-1/2 -translate-y-1/2 px-3 py-2 text-2xl text-white"
-                aria-label="Photo précédente"
+                aria-label={dict.spot.previousPhoto}
                 onClick={(event) => {
                   event.stopPropagation();
                   setActive((current) =>
@@ -100,7 +102,7 @@ export function SpotGallery({ images, title }: Props) {
               <button
                 type="button"
                 className="absolute right-3 top-1/2 -translate-y-1/2 px-3 py-2 text-2xl text-white"
-                aria-label="Photo suivante"
+                aria-label={dict.spot.nextPhoto}
                 onClick={(event) => {
                   event.stopPropagation();
                   setActive((current) =>

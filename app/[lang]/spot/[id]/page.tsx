@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { headers } from "next/headers";
-import Image from "next/image";
 import { notFound } from "next/navigation";
 import { cache } from "react";
 import { SpotActions } from "@/components/SpotActions";
@@ -8,7 +7,14 @@ import { SpotGallery } from "@/components/SpotGallery";
 import { SpotMap } from "@/components/SpotMap";
 import { PLAY_STORE_URL } from "@/lib/config";
 import { isLocale } from "@/lib/i18n/config";
-import { SITE_URL } from "@/lib/seo";
+import { getDictionary } from "@/lib/i18n/get-dictionary";
+import {
+  absoluteUrl,
+  localeAlternates,
+  ogLocaleByLang,
+  SITE_NAME,
+  SITE_URL,
+} from "@/lib/seo";
 import { createClient } from "@/lib/supabase/server";
 
 type SpotParams = { lang: string; id: string };
@@ -58,6 +64,29 @@ const getPublicSpot = cache(async (id: string): Promise<PublicSpot | null> => {
   };
 });
 
+function truncate(text: string, max = 200) {
+  const trimmed = text.replace(/\s+/g, " ").trim();
+  if (trimmed.length <= max) return trimmed;
+  return `${trimmed.slice(0, max - 1).trimEnd()}…`;
+}
+
+function spotShareDescription(spot: PublicSpot, fallback: string) {
+  const meta: string[] = [];
+  if (spot.username) meta.push(spot.username);
+  if (spot.rating != null) meta.push(`${spot.rating}/5`);
+  if (spot.altitude != null) meta.push(`${Math.round(spot.altitude)} m`);
+  const tags = (spot.tags ?? [])
+    .filter(Boolean)
+    .slice(0, 5)
+    .map((tag) => tag.replaceAll("-", " "));
+  if (tags.length) meta.push(tags.join(", "));
+
+  const parts: string[] = [];
+  if (spot.description?.trim()) parts.push(spot.description.trim());
+  if (meta.length) parts.push(meta.join(" · "));
+  return truncate(parts.join(" — ") || fallback);
+}
+
 export async function generateMetadata({
   params,
 }: {
@@ -65,14 +94,40 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { lang, id } = await params;
   if (!isLocale(lang)) return {};
-  const spot = await getPublicSpot(id);
-  if (!spot) return { title: "Spot" };
+  const [spot, dict] = await Promise.all([
+    getPublicSpot(id),
+    getDictionary(lang),
+  ]);
+  if (!spot) return { title: dict.spot.fallbackTitle };
 
+  const title = spot.title || dict.spot.fallbackTitle;
+  const description = spotShareDescription(spot, dict.meta.description);
+  const path = `/spot/${id}`;
+  const url = absoluteUrl(lang, path);
   const image = spot.image_urls?.find(Boolean);
+  const images = image
+    ? [{ url: image, alt: title }]
+    : undefined;
+
   return {
-    title: spot.title || "Spot",
-    description: spot.description ?? undefined,
-    openGraph: image ? { images: [{ url: image }] } : undefined,
+    title,
+    description,
+    alternates: localeAlternates(lang, path),
+    openGraph: {
+      title,
+      description,
+      url,
+      siteName: SITE_NAME,
+      locale: ogLocaleByLang[lang],
+      type: "article",
+      images,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: image ? [image] : undefined,
+    },
   };
 }
 
@@ -84,57 +139,42 @@ export default async function SpotPage({
   const { lang, id } = await params;
   if (!isLocale(lang)) notFound();
 
-  const spot = await getPublicSpot(id);
+  const [spot, dict] = await Promise.all([
+    getPublicSpot(id),
+    getDictionary(lang),
+  ]);
   if (!spot) notFound();
 
   const ua = (await headers()).get("user-agent") ?? "";
   const isAndroid = /android/i.test(ua);
   const isIOS = /iphone|ipad|ipod/i.test(ua);
-  const title = spot.title || "Spot";
+  const title = spot.title || dict.spot.fallbackTitle;
   const images = spot.image_urls?.filter(Boolean) ?? [];
   const tags = spot.tags?.filter(Boolean) ?? [];
   const hasPosition = spot.latitude != null && spot.longitude != null;
 
-  if (isAndroid) {
-    return (
-      <div className="flex min-h-dvh flex-col items-center justify-center bg-zinc-950 px-6 py-10 text-center text-white">
-        {images[0] ? (
-          <div className="relative mb-8 h-52 w-full max-w-sm overflow-hidden">
-            <Image
-              src={images[0]}
-              alt={title}
-              fill
-              priority
-              className="object-cover"
-              sizes="384px"
-            />
-          </div>
-        ) : null}
-        <h1 className="max-w-md font-display text-4xl leading-tight tracking-tight sm:text-5xl">
-          {title}
-        </h1>
-        <p className="mt-4 max-w-md text-base leading-7 text-white/80 sm:text-lg">
-          Pour voir ce point de vue, télécharge Altalaya.
-        </p>
-        <a
-          href={PLAY_STORE_URL}
-          className="mt-8 inline-flex bg-ember px-6 py-3 text-sm font-semibold text-ink transition hover:brightness-110"
-        >
-          Télécharger sur Google Play
-        </a>
-      </div>
-    );
-  }
-
   return (
     <div
-      data-os={isIOS ? "ios" : "desktop"}
+      data-os={isAndroid ? "android" : isIOS ? "ios" : "desktop"}
       className="flex h-dvh flex-col bg-zinc-950 text-white"
     >
-      <p className="shrink-0 bg-sand px-4 py-3 text-center text-sm font-medium text-black">
-        L&apos;application iOS arrive bientôt ! En attendant, voici un aperçu
-        du spot.
-      </p>
+      {isAndroid ? (
+        <p className="shrink-0 bg-sand px-4 py-3 text-center text-sm font-medium text-black">
+          {dict.spot.androidBanner}{" "}
+          <a
+            href={PLAY_STORE_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-semibold underline underline-offset-2"
+          >
+            {dict.home.playStoreCta}
+          </a>
+        </p>
+      ) : (
+        <p className="shrink-0 bg-sand px-4 py-3 text-center text-sm font-medium text-black">
+          {dict.spot.iosBanner}
+        </p>
+      )}
       <div className="grid min-h-0 flex-1 grid-rows-[minmax(0,1.15fr)_minmax(190px,0.85fr)] overflow-hidden lg:grid-cols-[minmax(340px,460px)_minmax(0,1fr)] lg:grid-rows-1">
         <section className="flex min-h-0 flex-col gap-3 overflow-hidden px-5 py-4 sm:px-6 lg:border-r lg:border-white/10">
           <div className="shrink-0">
@@ -189,7 +229,7 @@ export default async function SpotPage({
             />
           ) : (
             <div className="grid h-full place-items-center px-6 text-sm text-white/60">
-              Pas de position pour ce spot.
+              {dict.spot.noPosition}
             </div>
           )}
         </div>
