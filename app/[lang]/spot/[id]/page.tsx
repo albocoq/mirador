@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { headers } from "next/headers";
 import { notFound } from "next/navigation";
-import { cache } from "react";
 import { SpotActions } from "@/components/SpotActions";
 import { SpotGallery } from "@/components/SpotGallery";
 import { SpotMap } from "@/components/SpotMap";
@@ -15,54 +14,9 @@ import {
   SITE_NAME,
   SITE_URL,
 } from "@/lib/seo";
-import { createClient } from "@/lib/supabase/server";
+import { getPublicSpot, type PublicSpot } from "@/lib/spots/public";
 
 type SpotParams = { lang: string; id: string };
-
-type PublicSpot = {
-  id: string;
-  title: string | null;
-  description: string | null;
-  latitude: number | null;
-  longitude: number | null;
-  image_urls: string[] | null;
-  tags: string[] | null;
-  rating: number | null;
-  altitude: number | null;
-  is_removed: boolean | null;
-  user_id: string;
-  username: string | null;
-};
-
-const UUID =
-  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-
-const getPublicSpot = cache(async (id: string): Promise<PublicSpot | null> => {
-  if (!UUID.test(id)) return null;
-
-  const supabase = await createClient();
-  const { data, error } = await supabase
-    .from("spots")
-    .select(
-      "id, title, description, latitude, longitude, image_urls, tags, rating, altitude, is_removed, user_id",
-    )
-    .eq("id", id)
-    .maybeSingle();
-
-  if (error || !data || data.is_removed) return null;
-
-  const spot = data as Omit<PublicSpot, "username">;
-  const { data: profile } = await supabase
-    .from("profiles")
-    .select("username")
-    .eq("id", spot.user_id)
-    .maybeSingle();
-
-  return {
-    ...spot,
-    username: (profile?.username as string | null) ?? null,
-  };
-});
 
 function truncate(text: string, max = 200) {
   const trimmed = text.replace(/\s+/g, " ").trim();
@@ -104,11 +58,9 @@ export async function generateMetadata({
   const description = spotShareDescription(spot, dict.meta.description);
   const path = `/spot/${id}`;
   const url = absoluteUrl(lang, path);
-  const image = spot.image_urls?.find(Boolean);
-  const images = image
-    ? [{ url: image, alt: title }]
-    : undefined;
 
+  // Image comes from ./opengraph-image.tsx (same-origin, sized for WhatsApp).
+  // Do NOT point og:image at raw Supabase photos — they're usually too heavy.
   return {
     title,
     description,
@@ -120,13 +72,11 @@ export async function generateMetadata({
       siteName: SITE_NAME,
       locale: ogLocaleByLang[lang],
       type: "article",
-      images,
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      images: image ? [image] : undefined,
     },
   };
 }
