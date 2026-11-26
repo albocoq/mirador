@@ -16,13 +16,11 @@ export function isLocale(value: string): value is Locale {
   return (locales as readonly string[]).includes(value);
 }
 
-/** Prefix an absolute path with the locale segment. */
 export function localePath(locale: Locale, path = "/"): string {
   const normalized = path === "/" ? "" : path.startsWith("/") ? path : `/${path}`;
   return `/${locale}${normalized}`;
 }
 
-/** Strip a leading locale segment from a pathname. */
 export function stripLocale(pathname: string): string {
   const segments = pathname.split("/");
   if (segments.length > 1 && isLocale(segments[1])) {

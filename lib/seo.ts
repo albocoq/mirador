@@ -19,12 +19,10 @@ export const ogLocaleByLang: Record<Locale, string> = {
   es: "es_ES",
 };
 
-/** Absolute URL for a locale-prefixed path (no double slashes). */
 export function absoluteUrl(locale: Locale, path = "/"): string {
   return `${SITE_URL}${localePath(locale, path)}`;
 }
 
-/** Canonical + hreflang alternates as absolute URLs. */
 export function localeAlternates(locale: Locale, path = "/") {
   const languages: Record<string, string> = {
     "x-default": absoluteUrl(defaultLocale, path),
@@ -51,7 +49,6 @@ export function buildPageMetadata({
   title: string;
   description: string;
   keywords?: string[];
-  /** Use for the home page so the template suffix is not appended. */
   absoluteTitle?: boolean;
 }): Metadata {
   const alternates = localeAlternates(locale, path);

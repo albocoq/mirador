@@ -12,7 +12,6 @@ import {
 import { localePath } from "@/lib/i18n/config";
 
 type Props = {
-  /** When true, force the banner open (cookie preferences). */
   forceOpen?: boolean;
   onClosePreferences?: () => void;
 };
@@ -85,7 +84,6 @@ export function CookieConsent({ forceOpen = false, onClosePreferences }: Props) 
   );
 }
 
-/** Footer control to reopen the banner and change choice. */
 export function CookieSettingsButton({
   className = "",
 }: {

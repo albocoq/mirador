@@ -1,7 +1,6 @@
 import type { Locale } from "@/lib/i18n/config";
 import { defaultLocale, isLocale, locales } from "@/lib/i18n/config";
 
-/** Pick the best supported locale from an Accept-Language header. */
 export function matchLocale(acceptLanguage: string | null): Locale {
   if (!acceptLanguage) return defaultLocale;
 

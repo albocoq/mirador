@@ -1,6 +1,5 @@
 import type { NextRequest } from "next/server";
 
-/** Normalize loopback / IPv4-mapped forms so allowlists stay simple. */
 export function normalizeIp(ip: string): string {
   const trimmed = ip.trim().toLowerCase();
   if (!trimmed) return "";
