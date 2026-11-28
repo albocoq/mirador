@@ -108,6 +108,7 @@
     "fallbackTitle": "Spot",
     "iosBanner": "The iOS app is coming soon. Meanwhile, here's a preview of this spot.",
     "androidBanner": "You can open this spot in the Altalaya app —",
+    "openInApp": "Open in app",
     "noPosition": "No location for this spot.",
     "share": "Share",
     "copied": "Copied",

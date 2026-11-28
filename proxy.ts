@@ -81,7 +81,17 @@ export async function proxy(request: NextRequest) {
   }
 
   const locale = getLocale(request) ?? defaultLocale;
-  request.nextUrl.pathname = `/${locale}${pathname === "/" ? "" : pathname}`;
+  const localized = `/${locale}${pathname === "/" ? "" : pathname}`;
+
+  // Keep /spot/:id (and /spots/:id) in the address bar — App Links / AASA claim
+  // those paths. A 302 to /fr/spot/:id breaks verified Android handoff.
+  if (/^\/spots?\/[^/]+\/?$/.test(pathname)) {
+    const url = request.nextUrl.clone();
+    url.pathname = localized;
+    return NextResponse.rewrite(url);
+  }
+
+  request.nextUrl.pathname = localized;
   return NextResponse.redirect(request.nextUrl);
 }
 

@@ -1,18 +1,19 @@
 import type { Metadata } from "next";
 import { headers } from "next/headers";
 import { notFound } from "next/navigation";
+import { OpenInAppBanner } from "@/components/OpenInAppBanner";
 import { SpotActions } from "@/components/SpotActions";
 import { SpotGallery } from "@/components/SpotGallery";
 import { SpotMap } from "@/components/SpotMap";
-import { PLAY_STORE_URL } from "@/lib/config";
+import { spotWebUrl } from "@/lib/deep-links";
 import { isLocale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/get-dictionary";
 import {
   absoluteUrl,
+  ANDROID_PACKAGE,
   localeAlternates,
   ogLocaleByLang,
   SITE_NAME,
-  SITE_URL,
 } from "@/lib/seo";
 import { getPublicSpot, type PublicSpot } from "@/lib/spots/public";
 
@@ -58,6 +59,7 @@ export async function generateMetadata({
   const description = spotShareDescription(spot, dict.meta.description);
   const path = `/spot/${id}`;
   const url = absoluteUrl(lang, path);
+  const appUrl = spotWebUrl(id);
 
   // Image comes from ./opengraph-image.tsx (same-origin, sized for WhatsApp).
   // Do NOT point og:image at raw Supabase photos — they're usually too heavy.
@@ -77,6 +79,24 @@ export async function generateMetadata({
       card: "summary_large_image",
       title,
       description,
+    },
+    appLinks: {
+      android: {
+        package: ANDROID_PACKAGE,
+        app_name: SITE_NAME,
+        url: appUrl,
+      },
+      web: {
+        url,
+        should_fallback: true,
+      },
+    },
+    other: {
+      "google-play-app": `app-id=${ANDROID_PACKAGE}`,
+      "al:android:url": appUrl,
+      "al:android:package": ANDROID_PACKAGE,
+      "al:android:app_name": SITE_NAME,
+      "al:web:url": url,
     },
   };
 }
@@ -109,17 +129,7 @@ export default async function SpotPage({
       className="flex h-dvh flex-col bg-zinc-950 text-white"
     >
       {isAndroid ? (
-        <p className="shrink-0 bg-sand px-4 py-3 text-center text-sm font-medium text-black">
-          {dict.spot.androidBanner}{" "}
-          <a
-            href={PLAY_STORE_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="font-semibold underline underline-offset-2"
-          >
-            {dict.home.playStoreCta}
-          </a>
-        </p>
+        <OpenInAppBanner spotId={spot.id} />
       ) : (
         <p className="shrink-0 bg-sand px-4 py-3 text-center text-sm font-medium text-black">
           {dict.spot.iosBanner}
@@ -141,7 +151,7 @@ export default async function SpotPage({
             <div className="mt-3">
               <SpotActions
                 title={title}
-                url={`${SITE_URL}/spot/${spot.id}`}
+                url={spotWebUrl(spot.id)}
                 latitude={spot.latitude}
                 longitude={spot.longitude}
               />
